@@ -1,24 +1,21 @@
 import { ThemeModeScript } from "flowbite-react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { ThemeInit } from "../../.flowbite-react/init";
 import "./globals.css";
 import { Toaster } from "sonner";
 import AppNavbar from "@/components/navbar/app.navbar";
 import { AuthProvider } from "@/context/auth.context";
+import CustomFooter from "@/components/footer/footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Blog Site",
+  title: "My Blog",
   description: "A simple blog site built with Next.js and Flowbite",
 };
 
@@ -33,7 +30,7 @@ export default async function RootLayout({
         <ThemeModeScript />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${poppins.variable} flex min-h-screen flex-col overscroll-none antialiased`}
       >
         <ThemeInit />
         <AuthProvider>
@@ -41,6 +38,7 @@ export default async function RootLayout({
           {children}
         </AuthProvider>
         <Toaster richColors />
+        <CustomFooter />
       </body>
     </html>
   );
