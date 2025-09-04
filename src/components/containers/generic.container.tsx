@@ -6,9 +6,7 @@ type Props = {
 };
 const GenericContainer = ({ children, hidden = false }: Props) => {
   return (
-    <main
-      className={`container mx-auto min-h-screen ${hidden ? "hidden" : ""}`}
-    >
+    <main className={`container mx-auto grow ${hidden ? "hidden" : ""}`}>
       {children}
     </main>
   );

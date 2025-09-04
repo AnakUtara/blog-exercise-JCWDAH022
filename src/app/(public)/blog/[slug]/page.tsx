@@ -1,6 +1,6 @@
 import GenericContainer from "@/components/containers/generic.container";
 import { getBackendlessPostByPostId } from "@/libs/backendless/backendless.posts";
-import { getLastItemInSlug } from "@/utils/slug.helper";
+import { getUUIDFromSlug } from "@/utils/slug.helper";
 import dayjs from "dayjs";
 import Image from "next/image";
 
@@ -9,7 +9,7 @@ type Props = {
 };
 const BlogPage = async ({ params }: Props) => {
   const { slug } = await params;
-  const postId = getLastItemInSlug(slug);
+  const postId = getUUIDFromSlug(slug);
   const post = await getBackendlessPostByPostId(postId);
 
   return (

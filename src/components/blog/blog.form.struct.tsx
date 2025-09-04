@@ -60,7 +60,7 @@ const BlogFormStructure = () => {
               color="alternative"
               disabled={isSubmitting}
               onClick={() => setFieldValue("image", null)}
-              className="absolute top-2 right-2 z-10 flex size-10 items-center justify-center p-0" // Add w-10 h-10 or size-10
+              className="absolute top-2 right-2 z-10 flex size-10 items-center justify-center p-0"
             >
               <CloseIcon className="size-5" />
             </Button>
@@ -71,8 +71,6 @@ const BlogFormStructure = () => {
                   : values.imageUrl || ""
               }
               alt="Uploaded Image"
-              width={0}
-              height={0}
               fill
               className="object-cover"
               placeholder="empty"

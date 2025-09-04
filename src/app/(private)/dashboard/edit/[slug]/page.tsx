@@ -2,7 +2,7 @@ import BlogEditForm from "@/components/blog/blog.edit.form";
 import GenericContainer from "@/components/containers/generic.container";
 import { getBackendlessPostByPostId } from "@/libs/backendless/backendless.posts";
 import cardTheme from "@/theme/card.theme";
-import { getLastItemInSlug } from "@/utils/slug.helper";
+import { getUUIDFromSlug } from "@/utils/slug.helper";
 import { Card } from "flowbite-react";
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 };
 const EditPostPage = async ({ params }: Props) => {
   const { slug } = await params;
-  const postId = getLastItemInSlug(slug);
+  const postId = getUUIDFromSlug(slug);
   const post = await getBackendlessPostByPostId(postId);
 
   return (

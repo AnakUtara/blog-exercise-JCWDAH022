@@ -1,14 +1,17 @@
 "use client";
 
+import useOpenToggle from "@/hooks/useOpenToggle";
 import { IPostResponse } from "@/model/post.model";
 import cardTheme from "@/theme/card.theme";
 import dayjs from "dayjs";
 import { Button, Card } from "flowbite-react";
 import { Delete, Edit } from "lucide-react";
 import Link from "next/link";
+import ConfirmationDialog from "../dialogs/confirmation.dialog";
 
 type Props = { posts: IPostResponse[]; isEdit: boolean; hidden?: boolean };
 const BlogList = ({ posts, isEdit = false, hidden }: Props) => {
+  const { isOpen, open, close } = useOpenToggle();
   return (
     <div
       className={`grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 ${hidden ? "hidden" : ""}`}
@@ -24,10 +27,9 @@ const BlogList = ({ posts, isEdit = false, hidden }: Props) => {
           {isEdit ? (
             <div className="absolute top-2 right-2 flex gap-2">
               <Button
-                outline
                 as={Link}
                 href={`/dashboard/edit/${post?.slug}-${post.objectId}`}
-                color="white"
+                color="dark"
                 className="flex h-12 w-12 items-center justify-center p-0"
               >
                 <Edit
@@ -36,15 +38,20 @@ const BlogList = ({ posts, isEdit = false, hidden }: Props) => {
                 />
               </Button>
               <Button
-                outline
-                color="white"
+                color="red"
                 className="flex h-12 w-12 cursor-pointer items-center justify-center p-0"
+                onClick={open}
               >
                 <Delete
                   color="white"
                   className="transition duration-200 ease-in-out hover:scale-110"
                 />
               </Button>
+              <ConfirmationDialog
+                openModal={isOpen}
+                onClose={close}
+                post={post}
+              />
             </div>
           ) : null}
           <h5 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
